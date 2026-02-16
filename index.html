@@ -1,0 +1,437 @@
+Looking at your requirements, I'll create a unique enterprise dashboard-style website for "asdf" with the specified emerald color palette and timeline-style vertical flow. This will be completely different from typical business websites.
+
+---
+// TypeScript frontmatter
+interface Props {
+  title?: string;
+}
+
+const { title = 'asdf - Enterprise Solutions' } = Astro.props;
+
+interface MetricData {
+  label: string;
+  value: string;
+  change: string;
+  positive: boolean;
+}
+
+const metrics: MetricData[] = [
+  { label: 'Total Revenue', value: '$847.2K', change: '+12.4%', positive: true },
+  { label: 'Active Clients', value: '1,247', change: '+8.2%', positive: true },
+  { label: 'Upcoming Events', value: '34', change: '+15.1%', positive: true },
+  { label: 'Success Rate', value: '98.7%', change: '+2.1%', positive: true }
+];
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    <meta name="description" content="Clean, enterprise and trustworthy solutions with modern dashboard interface">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#047857',
+              secondary: '#059669', 
+              accent: '#10b981',
+              background: '#ecfdf5',
+              textPrimary: '#064e3b'
+            },
+            animation: {
+              'float': 'float 3s ease-in-out infinite',
+              'slide-in': 'slideIn 0.8s ease-out forwards',
+              'fade-in': 'fadeIn 0.6s ease-out forwards',
+              'tilt': 'tilt 0.3s ease-out forwards'
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-10px)' }
+              },
+              slideIn: {
+                '0%': { transform: 'translateX(-100%)', opacity: '0' },
+                '100%': { transform: 'translateX(0)', opacity: '1' }
+              },
+              fadeIn: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' }
+              },
+              tilt: {
+                '0%': { transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg)' },
+                '100%': { transform: 'perspective(1000px) rotateX(-10deg) rotateY(10deg)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body>
+
+<body class="bg-background text-textPrimary font-sans antialiased">
+    
+    <!-- Collapsible Sidebar -->
+    <div id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-white/80 backdrop-blur-lg border-r border-primary/20 shadow-xl transform transition-transform duration-300 ease-in-out z-40">
+        <div class="flex items-center justify-between p-6 border-b border-primary/10">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">asdf</h1>
+            <button id="sidebarToggle" class="p-2 rounded-lg hover:bg-primary/10 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        
+        <nav class="p-4 space-y-2">
+            <a href="#dashboard" class="flex items-center space-x-3 px-4 py-3 rounded-xl bg-primary/10 text-primary font-semibold transition-all hover:bg-primary/20">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#clients" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-textPrimary/70 hover:bg-primary/10 hover:text-primary transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                </svg>
+                <span>Clients</span>
+            </a>
+            <a href="#schedule" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-textPrimary/70 hover:bg-primary/10 hover:text-primary transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2v16a2 2 0 002 2z"/>
+                </svg>
+                <span>Schedule</span>
+            </a>
+            <a href="#settings" class="flex items-center space-x-3 px-4 py-3 rounded-xl text-textPrimary/70 hover:bg-primary/10 hover:text-primary transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <span>Settings</span>
+            </a>
+        </nav>
+        
+        <div class="absolute bottom-6 left-4 right-4">
+            <div class="bg-gradient-to-r from-primary to-secondary p-4 rounded-xl text-white">
+                <h3 class="font-semibold mb-1">Enterprise Ready</h3>
+                <p class="text-sm opacity-90">Trusted by 1,200+ companies worldwide</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Toggle -->
+    <button id="mobileToggle" class="fixed top-4 left-4 z-50 p-3 bg-white/80 backdrop-blur-lg rounded-xl shadow-lg border border-primary/20 lg:hidden">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+    </button>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="ml-64 transition-all duration-300 ease-in-out">
+        
+        <!-- Header Timeline Point -->
+        <div class="relative">
+            <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-secondary to-accent"></div>
+            <div class="absolute left-6 top-12 w-4 h-4 bg-primary rounded-full border-4 border-white shadow-lg animate-pulse"></div>
+        </div>
+
+        <!-- Hero Section with Timeline Style -->
+        <section class="min-h-screen flex items-center justify-center relative pl-20 pr-8 py-20">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="space-y-8 animate-slide-in">
+                        <div class="inline-flex items-center px-4 py-2 bg-white/60 backdrop-blur-lg rounded-full border border-primary/20">
+                            <span class="w-2 h-2 bg-accent rounded-full mr-2 animate-pulse"></span>
+                            <span class="text-sm font-semibold text-primary">Enterprise Solutions</span>
+                        </div>
+                        
+                        <h1 class="text-6xl lg:text-7xl font-bold leading-tight">
+                            <span class="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
+                                Clean
+                            </span>
+                            <br>
+                            <span class="text-textPrimary">Enterprise</span>
+                            <br>
+                            <span class="text-textPrimary/70">Solutions</span>
+                        </h1>
+                        
+                        <p class="text-xl text-textPrimary/80 leading-relaxed max-w-xl">
+                            Trustworthy, scalable solutions that feel like Stripe. Built for modern enterprises who demand excellence in every detail.
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="px-8 py-4 bg-primary text-white rounded-xl font-semibold hover:bg-secondary transform hover:scale-105 transition-all duration-200 shadow-lg">
+                                Access Dashboard
+                            </button>
+                            <button class="px-8 py-4 bg-white/80 backdrop-blur-lg text-primary rounded-xl font-semibold border border-primary/20 hover:bg-white transition-all duration-200">
+                                Learn More
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-accent/20 rounded-3xl blur-3xl animate-float"></div>
+                        <div class="relative bg-white/80 backdrop-blur-lg p-8 rounded-3xl border border-primary/20 shadow-2xl">
+                            <div class="space-y-6">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="text-lg font-semibold">Live Dashboard</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                                        <span class="text-sm text-textPrimary/60">Live</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-4">
+                                    {metrics.map((metric, index) => (
+                                        <div key={index} class="bg-gradient-to-br from-white to-primary/5 p-4 rounded-xl border border-primary/10">
+                                            <p class="text-sm text-textPrimary/60 mb-1">{metric.label}</p>
+                                            <p class="text-2xl font-bold text-textPrimary">{metric.value}</p>
+                                            <p class={`text-xs ${metric.positive ? 'text-accent' : 'text-red-500'}`}>
+                                                {metric.change}
+                                            </p>
+                                        </div>
+                                    ))}
+                                </div>
+                                
+                                <div class="h-32 bg-gradient-to-r from-primary/10 to-accent/10 rounded-xl relative overflow-hidden">
+                                    <div class="absolute inset-0 flex items-end justify-around p-4">
+                                        {[40, 60, 45, 80, 55, 90, 70].map((height, index) => (
+                                            <div 
+                                                key={index}
+                                                class="bg-gradient-to-t from-primary to-accent rounded-t"
+                                                style={`width: 8px; height: ${height}%; animation: fadeIn 0.6s ease-out ${index * 0.1}s forwards; opacity: 0;`}
+                                            ></div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Timeline Point -->
+            <div class="absolute left-6 bottom-20 w-4 h-4 bg-secondary rounded-full border-4 border-white shadow-lg"></div>
+        </section>
+
+        <!-- Overview Cards Section -->
+        <section class="py-20 px-8 relative">
+            <div class="absolute left-6 top-10 w-4 h-4 bg-accent rounded-full border-4 border-white shadow-lg"></div>
+            
+            <div class="max-w-7xl mx-auto pl-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-textPrimary mb-4">Enterprise Metrics Overview</h2>
+                    <p class="text-xl text-textPrimary/70">Real-time insights into your business performance</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {metrics.map((metric, index) => (
+                        <div 
+                            key={index}
+                            class="flip-card group cursor-pointer"
+                            style="perspective: 1000px;"
+                        >
+                            <div class="flip-card-inner relative w-full h-48 transition-transform duration-700 group-hover:rotate-y-180" style="transform-style: preserve-3d;">
+                                <!-- Front -->
+                                <div class="flip-card-front absolute inset-0 bg-white/80 backdrop-blur-lg rounded-2xl border border-primary/20 shadow-lg p-6 flex flex-col justify-between" style="backface-visibility: hidden;">
+                                    <div>
+                                        <h3 class="text-lg font-semibold text-textPrimary mb-2">{metric.label}</h3>
+                                        <p class="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                                            {metric.value}
+                                        </p>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class={`text-sm font-semibold ${metric.positive ? 'text-accent' : 'text-red-500'}`}>
+                                            {metric.change}
+                                        </span>
+                                        <svg class="w-5 h-5 text-primary/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                                
+                                <!-- Back -->
+                                <div class="flip-card-back absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-2xl border border-primary/20 shadow-lg p-6 text-white flex flex-col justify-center items-center" style="backface-visibility: hidden; transform: rotateY(180deg);">
+                                    <svg class="w-12 h-12 mb-4 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2-2V7a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 002 2h6a2 2 0 012-2V7a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 00-2 2v6a2 2 0 01-2 2H9z"/>
+                                    </svg>
+                                    <h4 class="font-semibold mb-2">Detailed Analytics</h4>
+                                    <p class="text-sm text-center opacity-90">View comprehensive reports and insights for {metric.label.toLowerCase()}</p>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Visualization Section -->
+        <section class="py-20 px-8 bg-white/40 backdrop-blur-sm relative">
+            <div class="absolute left-6 top-10 w-4 h-4 bg-primary rounded-full border-4 border-white shadow-lg"></div>
+            
+            <div class="max-w-7xl mx-auto pl-12">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-textPrimary mb-4">Revenue Analytics</h2>
+                    <p class="text-xl text-textPrimary/70">30-day performance tracking</p>
+                </div>
+                
+                <div class="bg-white/80 backdrop-blur-lg rounded-3xl border border-primary/20 shadow-xl p-8">
+                    <div class="flex items-center justify-between mb-8">
+                        <h3 class="text-2xl font-bold text-textPrimary">Revenue Trend</h3>
+                        <div class="flex items-center space-x-4">
+                            <span class="text-sm text-textPrimary/60">Last 30 days</span>
+                            <div class="w-3 h-3 bg-accent rounded-full animate-pulse"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chart Container -->
+                    <div class="h-80 relative bg-gradient-to-t from-primary/5 to-transparent rounded-xl overflow-hidden">
+                        <canvas id="revenueChart" class="w-full h-full"></canvas>
+                        
+                        <!-- Simplified Chart Visualization -->
+                        <div class="absolute inset-0 flex items-end justify-between p-6">
+                            {[45, 52, 48, 65, 59, 72, 68, 78, 75, 82, 79, 88, 85, 92, 89, 95, 92, 98, 95, 100, 97, 95, 98, 96, 99, 97, 100, 98, 99, 100].map((height, index) => (
+                                <div 
+                                    key={index}
+                                    class="bg-gradient-to-t from-primary via-secondary to-accent rounded-t-sm opacity-80 hover:opacity-100 transition-opacity cursor-pointer"
+                                    style={`width: 3%; height: ${height}%; animation: fadeIn 0.8s ease-out ${index * 0.05}s forwards; opacity: 0;`}
+                                    title={`Day ${index + 1}: $${(height * 1000).toLocaleString()}`}
+                                ></div>
+                            ))}
+                        </div>
+                        
+                        <!-- Chart Labels -->
+                        <div class="absolute bottom-2 left-6 right-6 flex justify-between text-xs text-textPrimary/60">
+                            <span>Day 1</span>
+                            <span>Day 15</span>
+                            <span>Day 30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Activity Table Section -->
+        <section class="py-20 px-8 relative">
+            <div class="absolute left-6 top-10 w-4 h-4 bg-secondary rounded-full border-4 border-white shadow-lg"></div>
+            
+            <div class="max-w-7xl mx-auto pl-12">
+                <div class="flex items-center justify-between mb-8">
+                    <div>
+                        <h2 class="text-4xl font-bold text-textPrimary mb-4">Recent Activity</h2>
+                        <p class="text-xl text-textPrimary/70">Latest transactions and events</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="px-4 py-2 bg-white/80 backdrop-blur-lg rounded-lg border border-primary/20 text-sm font-medium hover:bg-white transition-colors">
+                            Export
+                        </button>
+                        <button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-secondary transition-colors">
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white/80 backdrop-blur-lg rounded-3xl border border-primary/20 shadow-xl overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full" id="activityTable">
+                            <thead class="bg-primary/5">
+                                <tr>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-textPrimary cursor-pointer hover:bg-primary/10 transition-colors sortable" data-column="client">
+                                        Client
+                                        <svg class="inline w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                        </svg>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-textPrimary cursor-pointer hover:bg-primary/10 transition-colors sortable" data-column="amount">
+                                        Amount
+                                        <svg class="inline w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                        </svg>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-textPrimary cursor-pointer hover:bg-primary/10 transition-colors sortable" data-column="date">
+                                        Date
+                                        <svg class="inline w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                                        </svg>
+                                    </th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-textPrimary">Status</th>
+                                    <th class="px-6 py-4 text-left text-sm font-semibold text-textPrimary">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody" class="divide-y divide-primary/10">
+                                <!-- Table rows will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="flex items-center justify-between px-6 py-4 bg-primary/5 border-t border-primary/10">
+                        <div class="text-sm text-textPrimary/60">
+                            Showing <span id="showingStart">1</span> to <span id="showingEnd">10</span> of <span id="totalRecords">47</span> results
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button id="prevPage" class="px-3 py-2 bg-white border border-primary/20 rounded-lg text-sm font-medium hover:bg-primary/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                Previous
+                            </button>
+                            <div id="pageNumbers" class="flex items-center space-x-1">
+                                <!-- Page numbers will be populated by JavaScript -->
+                            </div>
+                            <button id="nextPage" class="px-3 py-2 bg-white border border-primary/20 rounded-lg text-sm font-medium hover:bg-primary/10 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Timeline End -->
+        <footer class="py-16 px-8 bg-gradient-to-r from-primary to-secondary relative">
+            <div class="absolute left-6 top-8 w-4 h-4 bg-white rounded-full border-4 border-accent shadow-lg"></div>
+            
+            <div class="max-w-7xl mx-auto pl-12 text-white">
+                <div class="grid lg:grid-cols-3 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">asdf</h3>
+                        <p class="text-white/80 leading-relaxed">
+                            Clean, enterprise and trustworthy solutions built for modern businesses who demand excellence.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-4">Quick Links</h4>
+                        <div class="space-y-2">
+                            <a href="#dashboard" class="block text-white/80 hover:text-white transition-colors">Dashboard</a>
+                            <a href="#clients" class="block text-white/80 hover:text-white transition-colors">Clients</a>
+                            <a href="#schedule" class="block text-white/80 hover:text-white transition-colors">Schedule</a>
+                            <a href="#settings" class="block text-white/80 hover:text-white transition-colors">Settings</a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold mb-4">Contact</h4>
+                        <div class="space-y-2 text-white/80">
+                            <p>enterprise@asdf.com</p>
+                            <p>+1 (555) 123-4567</p>
+                            <p>San Francisco, CA</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="border-t border-white/20 mt-12 pt-8 text-center text-white/60">
+                    <p>&copy; 2024 asdf. All rights reserved. Built with enterprise-grade security.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Sidebar functionality
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('mainContent');
+        const sidebarToggle = document
+</body>
+</html>
